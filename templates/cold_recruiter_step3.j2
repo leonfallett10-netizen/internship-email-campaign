@@ -1,0 +1,96 @@
+{# Cold Outreach to Recruiter - Final Nudge (Step 3, Day 18) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+With appreciation,
+{% elif tone == "friendly" %}
+All the best,
+{% else %}
+Thanks,
+{% endif %}
+
+{{ profile_name }}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+This is my last follow-up about the {{ role_title }} position at {{ company_name }}.
+
+If the timing isn't right, I completely understand. I'll keep an eye on future opportunities.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to send one final note regarding the {{ role_title }} opportunity.
+
+I understand if now isn't the right time or if the position has been filled. I appreciate you taking the time to read my messages.
+
+If you know of other opportunities or contacts at {{ company_name }} that might be relevant, I'd be grateful for any direction.
+
+{{ signoff() }}
+{% else %}
+I'm reaching out one last time about the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I recognize that recruiting priorities shift and timing doesn't always align. If this role has been filled or isn't a current focus, I completely understand.
+
+I'll continue following {{ company_name }}'s work and would welcome the opportunity to connect in the future if circumstances change.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Last follow-up from me about the {{ role_title }} role.
+
+No worries if it's not the right fit or timing. Thanks for your time, and I'll keep {{ company_name }} on my radar.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I'll keep this short. This is my final note about the {{ role_title }} position.
+
+Totally understand if things are busy or the timing just isn't right. No hard feelings at all.
+
+If anything changes or you hear of something that might be a fit, feel free to reach out. I'll be cheering on {{ company_name }} either way.
+
+{{ signoff() }}
+{% else %}
+Wanted to send one last message about the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I know how it goes. Sometimes timing doesn't work out, and that's okay. I genuinely appreciate you taking the time to read through my emails.
+
+I'll keep following what {{ company_name }} is up to. If something comes up down the road that seems like a match, don't hesitate to reach out.
+
+Wishing you and the team all the best.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Final note: still interested in {{ company_name }} if the {{ role_title }} role opens up again.
+
+Thanks for your time.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+This is my last message about the {{ role_title }} position.
+
+I won't take more of your time, but I wanted you to know my interest in {{ company_name }} is genuine and ongoing.
+
+If things change, you know where to find me.
+
+{{ signoff() }}
+{% else %}
+I'm closing the loop on my outreach about the {{ role_title }} role{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+I've reached out a few times because I'm genuinely excited about what {{ company_name }} is building. If the timing or fit isn't right now, I respect that.
+
+My interest stands. If a relevant opportunity comes up, I'd welcome the chance to reconnect.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}

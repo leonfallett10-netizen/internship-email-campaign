@@ -1,0 +1,165 @@
+{# Cold Outreach to Hiring Manager - Initial Email (Step 0) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Thank you for your time,
+{% elif tone == "friendly" %}
+Thanks so much,
+{% else %}
+Looking forward to connecting,
+{% endif %}
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{% macro links() %}
+{% if linkedin_url and github_url %}
+LinkedIn: {{ linkedin_url }}
+GitHub: {{ github_url }}
+{% elif linkedin_url %}
+LinkedIn: {{ linkedin_url }}
+{% elif github_url %}
+GitHub: {{ github_url }}
+{% endif %}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+{% if hook %}{{ hook }}{% else %}I came across {{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} and was impressed.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }} ({{ profile_grad_date }}). {{ profile_value_prop }}
+
+I'm interested in the {{ role_title }} role{% if role_team %} on your team{% endif %}. Would you have 15 minutes to discuss what you're looking for and how I might contribute?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if hook %}{{ hook }}{% else %}I've been following {{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} and find it compelling.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+Recently, I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+I'm reaching out about the {{ role_title }} position{% if role_team %} on your team{% endif %}. I'd value the opportunity to learn more about your team's priorities and discuss how my background might align.
+
+Would you be available for a brief call?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if hook %}{{ hook }}{% else %}I've been researching {{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} and am excited by what you're building.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One relevant project: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, resulting in {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also worked on {{ second_project.description }}.
+{% endif %}
+
+I believe my experience with {{ skills_summary }} could be valuable to your {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+Would you have 15 minutes to discuss your team's needs and how I could contribute?
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+{% if hook %}{{ hook }}{% else %}I stumbled across {{ company_name }} and loved what I saw.{% endif %}
+
+I'm {{ profile_name }}, studying {{ profile_major }} at {{ profile_school }} (graduating {{ profile_grad_date }}). {{ profile_value_prop }}
+
+Would love to chat about the {{ role_title }} role{% if role_team %} on your team{% endif %} if you have a few minutes.
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if hook %}{{ hook }}{% else %}I came across {{ company_name }}{% if company_industry %}'s work in {{ company_industry }}{% endif %} and it really resonated with me.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One thing I'm proud of: I {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I saw the {{ role_title }} opening{% if role_team %} on your team{% endif %} and thought it could be a great fit. Would you be up for a quick chat about what you're looking for?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if hook %}{{ hook }}{% else %}I've been learning about {{ company_name }}{% if company_industry %}'s work in {{ company_industry }}{% endif %} and I'm genuinely excited.{% endif %}
+
+I'm {{ profile_name }}, studying {{ profile_major }} at {{ profile_school }} and graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+A project I really enjoyed: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I also {{ second_project.description }}.
+{% endif %}
+
+The {{ role_title }} role{% if role_team %} on your team{% endif %} seems like it could be a great match for my background in {{ skills_summary }}. Would love to hear more about what you're looking for.
+
+Any chance you have 15 minutes for a quick call?
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+{% if hook %}{{ hook }}{% else %}{{ company_name }} caught my attention.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }} ({{ profile_grad_date }}). {{ profile_value_prop }}
+
+I want to be on your {{ role_title }} team. Can we talk?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if hook %}{{ hook }}{% else %}{{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} stands out.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+I recently {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I'm targeting the {{ role_title }} role{% if role_team %} on your team{% endif %} and believe I can deliver value. What does your calendar look like for a 15-minute conversation?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if hook %}{{ hook }}{% else %}I've been tracking {{ company_name }}{% if company_industry %}'s growth in {{ company_industry }}{% endif %}.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+Here's what I bring: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, achieving {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also {{ second_project.description }}.
+{% endif %}
+
+I'm confident my skills in {{ skills_summary }} can help your {{ role_title }} efforts{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+Let's find 15 minutes to talk. When works for you?
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+{% endif %}

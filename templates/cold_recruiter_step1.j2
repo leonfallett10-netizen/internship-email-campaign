@@ -1,0 +1,110 @@
+{# Cold Outreach to Recruiter - Follow-up 1 (Step 1, Day 4) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Best regards,
+{% elif tone == "friendly" %}
+Thanks,
+{% else %}
+Looking forward to hearing from you,
+{% endif %}
+
+{{ profile_name }}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I wanted to follow up on my previous email about the {{ role_title }} position at {{ company_name }}.
+
+I remain very interested in the opportunity and would appreciate a chance to discuss my qualifications.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to follow up on my previous message regarding the {{ role_title }} role at {{ company_name }}.
+
+{% if new_update %}
+Since reaching out, {{ new_update }}
+{% endif %}
+
+I'm still very interested in contributing to your team and would welcome the chance to discuss how my background in {{ skills_summary }} could be valuable.
+
+{{ signoff() }}
+{% else %}
+I hope this message finds you well. I wanted to follow up on my previous email about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+Since my last email, {{ new_update }}
+{% endif %}
+
+I'm confident my experience with {{ skills_summary }} would allow me to contribute meaningfully to {{ company_name }}. Would you have time for a brief conversation?
+
+If you're not the right person for this, I'd appreciate any guidance on who I should reach out to.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Just bumping this up. Still excited about the {{ role_title }} opportunity at {{ company_name }}.
+
+Let me know if you have a few minutes to chat.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to circle back on my earlier note about the {{ role_title }} role.
+
+{% if new_update %}
+Quick update: {{ new_update }}
+{% endif %}
+
+I'm still really interested in {{ company_name }} and would love to connect if you have a few minutes.
+
+{{ signoff() }}
+{% else %}
+Just following up on my previous message. I'm still very interested in the {{ role_title }} position{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+Since I last reached out, {{ new_update }}
+{% endif %}
+
+Would love to chat about how I could contribute. If you're swamped, no worries. Could you point me to someone else who might be a better contact?
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Following up on my note about {{ company_name }}. I'm confident I'd be a strong addition to your {{ role_title }} team.
+
+When works for a quick call?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Circling back on my previous email. The {{ role_title }} role at {{ company_name }} is exactly what I'm looking for.
+
+{% if new_update %}
+Since reaching out: {{ new_update }}
+{% endif %}
+
+Let's find 15 minutes to connect. What does your schedule look like?
+
+{{ signoff() }}
+{% else %}
+I wanted to follow up on my email about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+Since my last message, {{ new_update }}
+{% endif %}
+
+I'm serious about {{ company_name }} and believe I can deliver real value. I'd appreciate 15 minutes to show you why.
+
+If you're not the right person, who would you recommend I reach out to?
+
+{{ signoff() }}
+{% endif %}
+{% endif %}

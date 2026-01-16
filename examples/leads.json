@@ -1,0 +1,57 @@
+[
+  {
+    "company": "Stripe",
+    "industry": "Fintech",
+    "role": "Software Engineering Intern",
+    "team": "Payments Infrastructure",
+    "contact_name": "Sarah Johnson",
+    "contact_title": "Technical Recruiter",
+    "contact_email": "sarah.j@stripe.com",
+    "contact_linkedin": "https://linkedin.com/in/sarahjohnson",
+    "relationship": "cold",
+    "job_id": "STR-2026-SWE",
+    "job_link": "https://stripe.com/jobs/listing/swe-intern",
+    "hook": "I've been using Stripe's API for my projects and appreciate how developer-friendly it is."
+  },
+  {
+    "company": "Airbnb",
+    "industry": "Travel Tech",
+    "role": "Frontend Engineering Intern",
+    "team": "Search Experience",
+    "contact_name": "Mike Chen",
+    "contact_title": "Engineering Manager",
+    "contact_email": "",
+    "contact_linkedin": "https://linkedin.com/in/mikechen-airbnb",
+    "relationship": "cold",
+    "hook": "Your talk at ReactConf about optimizing search performance was fascinating."
+  },
+  {
+    "company": "Notion",
+    "industry": "Productivity Software",
+    "role": "Product Engineering Intern",
+    "contact_name": "Emily Wang",
+    "contact_title": "Senior Software Engineer",
+    "contact_linkedin": "https://linkedin.com/in/emilywang",
+    "relationship": "warm",
+    "hook": "I use Notion daily and have ideas about improving the mobile editing experience."
+  },
+  {
+    "company": "Databricks",
+    "industry": "Data & AI",
+    "role": "Software Engineering Intern",
+    "team": "ML Platform",
+    "contact_name": "",
+    "relationship": "cold",
+    "job_link": "https://databricks.com/careers/swe-intern"
+  },
+  {
+    "company": "Figma",
+    "industry": "Design Tools",
+    "role": "Software Engineering Intern",
+    "contact_name": "Jordan Lee",
+    "contact_title": "University Recruiter",
+    "contact_email": "jlee@figma.com",
+    "relationship": "cold",
+    "hook": "Figma's real-time collaboration technology is impressive. I'd love to work on similar challenges."
+  }
+]

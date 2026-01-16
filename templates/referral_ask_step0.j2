@@ -1,0 +1,163 @@
+{# Referral Ask to Employee/Alum - Initial Email (Step 0) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Thank you for your time,
+{% elif tone == "friendly" %}
+Thanks so much,
+{% else %}
+Appreciate it,
+{% endif %}
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{% macro links() %}
+{% if linkedin_url and github_url %}
+LinkedIn: {{ linkedin_url }}
+GitHub: {{ github_url }}
+{% elif linkedin_url %}
+LinkedIn: {{ linkedin_url }}
+{% elif github_url %}
+GitHub: {{ github_url }}
+{% endif %}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+{% if connection_context %}{{ connection_context }}{% else %}I found your profile while researching {{ company_name }}.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }} graduating {{ profile_grad_date }}. I'm interested in the {{ role_title }} role and was hoping you might share insights about the team or point me to the right person.
+
+Would you have 15 minutes for a quick call?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if connection_context %}{{ connection_context }}{% else %}I came across your profile while researching {{ company_name }} and was impressed by your work.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+I'm exploring the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %} and would greatly value your perspective on the role and team culture.
+
+{% if top_project %}
+For context, I recently {{ top_project.description }}{% if top_project.metric %}, resulting in {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+Would you be available for a brief conversation? If you're not the right person, I'd appreciate any guidance on who to contact.
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if connection_context %}{{ connection_context }}{% else %}I hope you don't mind me reaching out. I discovered your profile while learning more about {{ company_name }} and your career path caught my attention.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One of my recent projects involved {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also {{ second_project.description }}.
+{% endif %}
+
+I'm interested in the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %} and would value any insights you could share about the role, team, or application process.
+
+Would you have 15 minutes for a conversation? If you're able to provide a referral or point me to the hiring manager, I would be very grateful.
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+{% if connection_context %}{{ connection_context }}{% else %}I found your profile while looking into {{ company_name }} and thought I'd reach out.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }} ({{ profile_grad_date }}). I'm interested in the {{ role_title }} role and would love to hear about your experience.
+
+Got a few minutes for a quick chat?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if connection_context %}{{ connection_context }}{% else %}I came across your profile while researching {{ company_name }} and your background really stood out.{% endif %}
+
+I'm {{ profile_name }}, studying {{ profile_major }} at {{ profile_school }} (graduating {{ profile_grad_date }}). {{ profile_value_prop }}
+
+{% if top_project %}
+Recently, I {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I'm looking at the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %} and would love to hear what it's like working there. Any chance you'd be up for a quick call?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if connection_context %}{{ connection_context }}{% else %}I hope this isn't too out of the blue. I found your profile while researching {{ company_name }} and thought your path was really interesting.{% endif %}
+
+I'm {{ profile_name }}, studying {{ profile_major }} at {{ profile_school }} and graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One thing I'm excited about: I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also been working on {{ second_project.description }}.
+{% endif %}
+
+I'm exploring the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %} and would love to hear about your experience at {{ company_name }}. If you have time, I'd also appreciate any tips on the application process or if you could connect me with the right people.
+
+No pressure at all if you're busy.
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+{% if connection_context %}{{ connection_context }}{% else %}Found your profile while researching {{ company_name }}.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }} ({{ profile_grad_date }}). I want the {{ role_title }} role. Can you help me get in front of the right people?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+{% if connection_context %}{{ connection_context }}{% else %}I came across your profile and thought you might be able to help.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+I recently {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I'm targeting the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}. Would you be willing to refer me or connect me with the hiring manager?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+{% if connection_context %}{{ connection_context }}{% else %}I'll cut to the chase. I found your profile while researching {{ company_name }} and you seem like someone who could help.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+Here's what I bring: I {{ top_project.description }}{% if top_project.metric %}, achieving {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also {{ second_project.description }}.
+{% endif %}
+
+I want the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}. If you can refer me or introduce me to the hiring manager, I won't let you down.
+
+What do you say?
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+{% endif %}

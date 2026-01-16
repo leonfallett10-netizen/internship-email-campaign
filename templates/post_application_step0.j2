@@ -1,0 +1,163 @@
+{# Post-Application Follow-up - Initial Email (Step 0) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Thank you for your consideration,
+{% elif tone == "friendly" %}
+Thanks so much,
+{% else %}
+Looking forward to hearing from you,
+{% endif %}
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{% macro links() %}
+{% if linkedin_url and github_url %}
+LinkedIn: {{ linkedin_url }}
+GitHub: {{ github_url }}
+{% elif linkedin_url %}
+LinkedIn: {{ linkedin_url }}
+{% elif github_url %}
+GitHub: {{ github_url }}
+{% endif %}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I recently submitted my application for the {{ role_title }} position{% if job_id %} (Job ID: {{ job_id }}){% endif %} at {{ company_name }}.
+
+I'm very interested in the opportunity and wanted to express my enthusiasm directly. {{ profile_value_prop }}
+
+Would you have time for a brief conversation about the role?
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to follow up on my application for the {{ role_title }} role{% if job_id %} (Job ID: {{ job_id }}){% endif %} at {{ company_name }}.
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One project that aligns well with this role: I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+I'd welcome the opportunity to discuss how my background in {{ skills_summary }} could contribute to your team.
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+I recently applied for the {{ role_title }} position{% if job_id %} (Job ID: {{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %} at {{ company_name }} and wanted to follow up directly.
+
+{% if hook %}{{ hook }}{% else %}I'm drawn to {{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} and believe this role is an excellent fit for my background.{% endif %}
+
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+A relevant project: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, resulting in {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also {{ second_project.description }}.
+{% endif %}
+
+My skills in {{ skills_summary }} align well with the role requirements. I'd appreciate the opportunity to discuss how I could contribute to the team.
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+I recently applied for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %} at {{ company_name }} and wanted to reach out.
+
+I'm really excited about the opportunity. {{ profile_value_prop }}
+
+Would love to chat if you have a few minutes.
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+I submitted my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %} and wanted to follow up personally.
+
+I'm {{ profile_name }}, studying {{ profile_major }} at {{ profile_school }} (graduating {{ profile_grad_date }}). {{ profile_value_prop }}
+
+{% if top_project %}
+One thing I'm proud of: I {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I'm genuinely excited about {{ company_name }} and would love to learn more about the role. Any chance you have time for a quick call?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+I recently applied for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %} and thought I'd reach out directly.
+
+{% if hook %}{{ hook }}{% else %}I've been following {{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} and I'm genuinely excited about the opportunity.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+A project I really enjoyed: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also been working on {{ second_project.description }}.
+{% endif %}
+
+Would love to chat about the role and how I could contribute. Let me know if you have some time.
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+I applied for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %} at {{ company_name }}.
+
+I want this position. {{ profile_value_prop }}
+
+Let's talk.
+
+{{ links() }}
+{{ signoff() }}
+{% elif length == "medium" %}
+I submitted my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %} and I'm following up directly.
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }} ({{ profile_grad_date }}). {{ profile_value_prop }}
+
+{% if top_project %}
+I recently {{ top_project.description }}{% if top_project.metric %} ({{ top_project.metric }}){% endif %}.
+{% endif %}
+
+I'm confident I can deliver value in this role. When can we connect?
+
+{{ links() }}
+{{ signoff() }}
+{% else %}
+I applied for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %} and I'm reaching out directly because I'm serious about this opportunity.
+
+{% if hook %}{{ hook }}{% else %}{{ company_name }}'s work{% if company_industry %} in {{ company_industry }}{% endif %} stands out.{% endif %}
+
+I'm {{ profile_name }}, {{ profile_major }} at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+What I bring: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, achieving {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I've also {{ second_project.description }}.
+{% endif %}
+
+My background in {{ skills_summary }} makes me a strong candidate. I'd like 15 minutes to prove it.
+
+{{ links() }}
+{{ signoff() }}
+{% endif %}
+{% endif %}

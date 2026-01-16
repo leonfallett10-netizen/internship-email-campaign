@@ -1,0 +1,246 @@
+{# Referral Ask - Follow-up Templates (Steps 1-3) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Best regards,
+{% elif tone == "friendly" %}
+Thanks,
+{% else %}
+Best,
+{% endif %}
+
+{{ profile_name }}
+{% endmacro %}
+
+{# STEP 1 - Day 4 #}
+{% if step == 1 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I wanted to follow up on my previous message about the {{ role_title }} role at {{ company_name }}.
+
+If you have a moment to share any insights or point me to the right person, I'd be grateful.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I hope you're doing well. I wanted to follow up on my email regarding the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since reaching out, {{ new_update }}{% endif %}
+
+I'd value any perspective you could share about the role or team. If there's someone else I should contact, I'd appreciate the guidance.
+
+{{ signoff() }}
+{% else %}
+I wanted to follow up on my previous message about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %} at {{ company_name }}.
+
+{% if new_update %}Since my last email, {{ new_update }}{% endif %}
+
+I understand you're likely busy, but any insights you could share about the role, team culture, or application process would be invaluable. If you're able to connect me with someone on the hiring side, I would be very appreciative.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Just bumping this up. Would love to hear about your experience at {{ company_name }} if you have a few minutes.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Wanted to follow up on my earlier note. Still really interested in the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Quick update: {{ new_update }}{% endif %}
+
+If you have any tips or could point me in the right direction, that would be awesome.
+
+{{ signoff() }}
+{% else %}
+Following up on my previous email. I'm still excited about the {{ role_title }} opportunity{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+{% if new_update %}On my end, {{ new_update }}{% endif %}
+
+No pressure if you're busy, but any insights about the role or a connection to the hiring team would be really helpful.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Following up. Still interested in the {{ role_title }} role. Can you help?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Circling back on my message. The {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %} is a top priority for me.
+
+{% if new_update %}Update: {{ new_update }}{% endif %}
+
+A referral or intro to the hiring manager would go a long way.
+
+{{ signoff() }}
+{% else %}
+Following up on my request about the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since then, {{ new_update }}{% endif %}
+
+I'm serious about this opportunity. If you can refer me or make an introduction, I won't waste it.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+
+{# STEP 2 - Day 10 #}
+{% elif step == 2 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+Checking in once more about the {{ role_title }} opportunity at {{ company_name }}.
+
+Any guidance would be appreciated.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I'm following up again on my interest in the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}A brief update: {{ new_update }}{% endif %}
+
+If you're not able to help, I completely understand. If there's anyone else you'd recommend I reach out to, I'd be grateful.
+
+{{ signoff() }}
+{% else %}
+I hope this message finds you well. I wanted to check in once more about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since my last note: {{ new_update }}{% endif %}
+
+I understand you may be busy or this may not be the right time. If you have any suggestions on alternative contacts or next steps, I would welcome the advice.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Just checking in again. Any thoughts on the {{ role_title }} role or who I should talk to?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Wanted to check back in about the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Quick update: {{ new_update }}{% endif %}
+
+Totally understand if you're swamped. Just let me know if there's someone else who might be able to help.
+
+{{ signoff() }}
+{% else %}
+Following up once more on the {{ role_title }} role{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+{% if new_update %}On my end, {{ new_update }}{% endif %}
+
+No worries if you can't help. If you know of anyone else I should reach out to, I'd really appreciate a nudge in the right direction.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Still looking to connect about the {{ role_title }} role. Who's the best contact?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Checking in again. I'm determined to land the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Update: {{ new_update }}{% endif %}
+
+If you can point me to the right person, I'll take it from there.
+
+{{ signoff() }}
+{% else %}
+Following up on my outreach about the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since last time: {{ new_update }}{% endif %}
+
+I'm persistent because I'm genuinely interested. If you can help with a referral or introduction, great. If not, just point me to someone who can.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+
+{# STEP 3 - Day 18 (Final) #}
+{% elif step == 3 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+This is my last follow-up about the {{ role_title }} role at {{ company_name }}.
+
+Thank you for your time. I wish you well.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to send one final note regarding the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I understand if you're not able to help. Thank you for considering my request.
+
+If anything changes or you think of someone who could assist, please feel free to reach out.
+
+{{ signoff() }}
+{% else %}
+I'm reaching out one last time about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %} at {{ company_name }}.
+
+I understand you're busy and may not be in a position to help, which I completely respect.
+
+Thank you for taking the time to read my messages. I'll continue pursuing the opportunity through other channels and wish you all the best.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Last note from me. Thanks for considering.
+
+Best of luck with everything at {{ company_name }}.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+This is my final follow-up on the {{ role_title }} role{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+No worries if it didn't work out. I really appreciate you taking the time to read my emails.
+
+Wishing you the best at {{ company_name }}.
+
+{{ signoff() }}
+{% else %}
+Wanted to send one last message about the {{ role_title }} opportunity{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I totally understand if things are busy or if you weren't able to help. No hard feelings at all.
+
+Thanks for hearing me out. I'll keep rooting for {{ company_name }} and hope our paths cross again someday.
+
+All the best.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Final note. Still interested in {{ company_name }}. Thanks for your time.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+This is my last message about the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+My interest in {{ company_name }} stands. If things change, reach out.
+
+Thanks for considering.
+
+{{ signoff() }}
+{% else %}
+Closing the loop on my outreach about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I gave it my best shot. If you're ever in a position to help or if an opportunity opens up, I'm still interested.
+
+Thanks for your time.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+{% endif %}

@@ -1,0 +1,185 @@
+{# Cold Outreach to Recruiter - Initial Email (Step 0) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro hook_section() %}
+{% if hook %}
+{{ hook }}
+{% elif company_industry %}
+I'm excited by the work {{ company_name }} is doing in {{ company_industry }}.
+{% else %}
+I came across {{ company_name }} and was impressed by the team's work.
+{% endif %}
+{% endmacro %}
+
+{% macro value_prop_short() %}
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }} graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+{% endmacro %}
+
+{% macro value_prop_medium() %}
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+Recently, I {{ top_project.description }}{% if top_project.metric %}, resulting in {{ top_project.metric }}{% endif %}.
+{% endif %}
+{% endmacro %}
+
+{% macro value_prop_detailed() %}
+I'm {{ profile_name }}, a {{ profile_major }} student at {{ profile_school }}, graduating {{ profile_grad_date }}. {{ profile_value_prop }}
+
+{% if top_project %}
+One of my recent projects: {{ top_project.name }}. I {{ top_project.description }}{% if top_project.metric %}, which {{ top_project.metric }}{% endif %}.
+{% endif %}
+
+{% if second_project %}
+I also {{ second_project.description }}.
+{% endif %}
+
+My technical skills include {{ skills_summary }}.
+{% endmacro %}
+
+{% macro cta_professional() %}
+Would you have 15 minutes for a quick call to discuss how I might contribute to {{ company_name }}?
+{% endmacro %}
+
+{% macro cta_friendly() %}
+Would you be open to a quick 15-minute chat? I'd love to learn more about the team and share what I've been working on.
+{% endmacro %}
+
+{% macro cta_bold() %}
+I'd welcome 15 minutes to show you what I can bring to {{ company_name }}. What does your calendar look like this week?
+{% endmacro %}
+
+{% macro links_section() %}
+{% if linkedin_url and github_url %}
+You can find more about my work here:
+LinkedIn: {{ linkedin_url }}
+GitHub: {{ github_url }}
+{% elif linkedin_url %}
+LinkedIn: {{ linkedin_url }}
+{% elif github_url %}
+GitHub: {{ github_url }}
+{% elif website_url %}
+Portfolio: {{ website_url }}
+{% endif %}
+{% endmacro %}
+
+{% macro signoff_professional() %}
+Thank you for your time,
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{% macro signoff_friendly() %}
+Thanks so much,
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{% macro signoff_bold() %}
+Looking forward to connecting,
+
+{{ profile_name }}
+{% if profile_email %}{{ profile_email }}{% endif %}
+{% endmacro %}
+
+{# MAIN TEMPLATE BODY #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+{{ hook_section() }}
+{{ value_prop_short() }}
+
+I'm reaching out about the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{{ cta_professional() }}
+
+{{ links_section() }}
+{{ signoff_professional() }}
+{% elif length == "medium" %}
+{{ hook_section() }}
+
+{{ value_prop_medium() }}
+
+I'm reaching out regarding internship opportunities{% if role_title %}, specifically the {{ role_title }} role{% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{{ cta_professional() }}
+
+{{ links_section() }}
+{{ signoff_professional() }}
+{% else %}
+{{ hook_section() }}
+
+{{ value_prop_detailed() }}
+
+I'm reaching out regarding the {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}. The role aligns well with my background in {{ skills_summary }}.
+
+{{ cta_professional() }}
+
+{{ links_section() }}
+{{ signoff_professional() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+{{ hook_section() }}
+
+{{ value_prop_short() }}
+
+I'd love to chat about the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}. {{ cta_friendly() }}
+
+{{ links_section() }}
+{{ signoff_friendly() }}
+{% elif length == "medium" %}
+{{ hook_section() }}
+
+{{ value_prop_medium() }}
+
+I noticed the {{ role_title }} opening{% if role_team %} on the {{ role_team }} team{% endif %} and it seems like a great fit. {{ cta_friendly() }}
+
+{{ links_section() }}
+{{ signoff_friendly() }}
+{% else %}
+{{ hook_section() }}
+
+{{ value_prop_detailed() }}
+
+The {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %} caught my eye. {{ cta_friendly() }}
+
+{{ links_section() }}
+{{ signoff_friendly() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+{{ hook_section() }}
+
+{{ value_prop_short() }}
+
+{{ cta_bold() }}
+
+{{ links_section() }}
+{{ signoff_bold() }}
+{% elif length == "medium" %}
+{{ hook_section() }}
+
+{{ value_prop_medium() }}
+
+I believe I can make a real impact as your {{ role_title }}{% if role_team %} on the {{ role_team }} team{% endif %}. {{ cta_bold() }}
+
+{{ links_section() }}
+{{ signoff_bold() }}
+{% else %}
+{{ hook_section() }}
+
+{{ value_prop_detailed() }}
+
+I'm confident I can contribute meaningfully to your {{ role_title }} position{% if role_team %} on the {{ role_team }} team{% endif %}. {{ cta_bold() }}
+
+{{ links_section() }}
+{{ signoff_bold() }}
+{% endif %}
+{% endif %}

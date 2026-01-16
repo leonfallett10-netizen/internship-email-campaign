@@ -1,0 +1,260 @@
+{# Post-Application - Follow-up Templates (Steps 1-3) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Best regards,
+{% elif tone == "friendly" %}
+Thanks,
+{% else %}
+Best,
+{% endif %}
+
+{{ profile_name }}
+{% endmacro %}
+
+{# STEP 1 - Day 4 #}
+{% if step == 1 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I wanted to follow up on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %} at {{ company_name }}.
+
+I remain very interested and would appreciate any update on the status.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I'm following up on my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %} and my previous email.
+
+{% if new_update %}Since applying, {{ new_update }}{% endif %}
+
+I continue to be enthusiastic about the opportunity to contribute to {{ company_name }}. Please let me know if there's any additional information I can provide.
+
+{{ signoff() }}
+{% else %}
+I hope you're doing well. I wanted to follow up on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since submitting my application, {{ new_update }}{% endif %}
+
+I remain very interested in the role and believe my experience with {{ skills_summary }} would allow me to contribute meaningfully to your team.
+
+I'd welcome any update on the application process or the opportunity to discuss the role further.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Just following up on my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}.
+
+Still really excited about the opportunity. Let me know if you need anything from me.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Wanted to check in on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}.
+
+{% if new_update %}Quick update: {{ new_update }}{% endif %}
+
+I'm still very interested in {{ company_name }} and would love to hear how the process is going.
+
+{{ signoff() }}
+{% else %}
+Following up on my application and previous email about the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}On my end, {{ new_update }}{% endif %}
+
+I'm genuinely excited about this opportunity and wanted to reiterate my interest. If there's anything else you need from me, just let me know.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Following up on my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}. Still interested.
+
+What's the timeline looking like?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Checking in on my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}.
+
+{% if new_update %}Update: {{ new_update }}{% endif %}
+
+I'm confident I'm a strong fit. When can we discuss next steps?
+
+{{ signoff() }}
+{% else %}
+Following up on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since I applied, {{ new_update }}{% endif %}
+
+I want this role and I'm ready to show you why I'm the right choice. What are the next steps?
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+
+{# STEP 2 - Day 10 #}
+{% elif step == 2 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I'm following up again on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}.
+
+If you could share any update on the timeline, I would be grateful.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to check in once more regarding my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}.
+
+{% if new_update %}A brief update: {{ new_update }}{% endif %}
+
+I understand the hiring process takes time. If there's any information I can provide or if the timeline has shifted, please let me know.
+
+{{ signoff() }}
+{% else %}
+I hope this message finds you well. I'm reaching out again about my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since my last email, {{ new_update }}{% endif %}
+
+I understand that hiring can be a lengthy process with many considerations. I remain interested and would appreciate any update you can share about the timeline or next steps.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Checking in again on my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}.
+
+No rush. Just wanted to see if there's any news.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Just circling back on my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}.
+
+{% if new_update %}Quick update: {{ new_update }}{% endif %}
+
+I know these things take time. Just wanted to check in and see where things stand.
+
+{{ signoff() }}
+{% else %}
+Following up once more on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}On my end, {{ new_update }}{% endif %}
+
+I totally understand the process can take a while. If there's any update or anything you need from me, I'm happy to help.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Still waiting to hear about my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}.
+
+Where do things stand?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Checking in on my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}.
+
+{% if new_update %}Update: {{ new_update }}{% endif %}
+
+I'm ready to move forward. Let me know the next steps.
+
+{{ signoff() }}
+{% else %}
+Following up again on my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} for the {{ role_team }} team{% endif %}.
+
+{% if new_update %}Since last time, {{ new_update }}{% endif %}
+
+I'm persistent because I'm serious about this role. What can I do to move forward?
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+
+{# STEP 3 - Day 18 (Final) #}
+{% elif step == 3 %}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+This is my final follow-up regarding my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}.
+
+Thank you for your consideration. I remain interested if the opportunity arises.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to send one last note about my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %} at {{ company_name }}.
+
+I understand if the position has been filled or if I wasn't selected. Thank you for considering my application.
+
+I remain interested in {{ company_name }} and would welcome future opportunities to connect.
+
+{{ signoff() }}
+{% else %}
+I'm reaching out one final time regarding my application for the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I understand that hiring decisions involve many factors and sometimes the fit or timing simply isn't right.
+
+Thank you for taking the time to consider my application. I will continue to follow {{ company_name }}'s work and would welcome the opportunity to connect regarding future openings.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Last follow-up on my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}.
+
+Thanks for considering me. Best of luck with the search.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+This is my final note about my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}.
+
+No worries if it didn't work out. I appreciate you taking the time.
+
+I'll keep {{ company_name }} on my radar for future opportunities. Wishing you and the team all the best.
+
+{{ signoff() }}
+{% else %}
+Wanted to send one last message about my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} for the {{ role_team }} team{% endif %}.
+
+I totally understand if things didn't line up. That's how it goes sometimes.
+
+Thanks for considering me. I'll keep following {{ company_name }}'s work and hope we might connect again in the future.
+
+All the best.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Final follow-up on my {{ role_title }} application{% if job_id %} ({{ job_id }}){% endif %}.
+
+My interest stands. Thanks for your time.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+This is my last message about the {{ role_title }} position{% if job_id %} ({{ job_id }}){% endif %}.
+
+I gave it my best shot. If things change or another opportunity comes up, I'm interested.
+
+Thanks for considering.
+
+{{ signoff() }}
+{% else %}
+Closing the loop on my application for the {{ role_title }} role{% if job_id %} ({{ job_id }}){% endif %}{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+I've followed up because I genuinely believe I could add value. If this round didn't work out, I understand.
+
+My interest in {{ company_name }} is real. If another opportunity comes up, I'd welcome the chance to apply again.
+
+Thanks for your consideration.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}
+{% endif %}

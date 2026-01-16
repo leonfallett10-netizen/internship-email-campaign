@@ -1,0 +1,106 @@
+{# Cold Outreach to Recruiter - Follow-up 2 (Step 2, Day 10) #}
+{% macro greeting() %}
+{% if contact_name %}Hi {{ contact_name.split()[0] }},{% else %}Hi there,{% endif %}
+{% endmacro %}
+
+{% macro signoff() %}
+{% if tone == "professional" %}
+Thank you for your consideration,
+{% elif tone == "friendly" %}
+Thanks again,
+{% else %}
+Best,
+{% endif %}
+
+{{ profile_name }}
+{% endmacro %}
+
+{# MAIN TEMPLATE #}
+{{ greeting() }}
+{% if tone == "professional" %}
+{% if length == "short" %}
+I'm following up once more regarding the {{ role_title }} opportunity at {{ company_name }}.
+
+I understand you're busy. If this isn't the right time, could you direct me to someone who might be able to help?
+
+{{ signoff() }}
+{% elif length == "medium" %}
+I wanted to reach out again about the {{ role_title }} position. I know your inbox is likely full, but I remain very interested in {{ company_name }}.
+
+{% if new_update %}
+A brief update: {{ new_update }}
+{% endif %}
+
+If there's a better time to connect or someone else I should reach out to, I'd appreciate the guidance.
+
+{{ signoff() }}
+{% else %}
+I hope you're doing well. I'm reaching out one more time regarding the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+Since my last email: {{ new_update }}
+{% endif %}
+
+I understand recruiting can be hectic. If now isn't a good time or if someone else handles {{ role_title }} candidates, I'd be grateful for a quick pointer in the right direction.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "friendly" %}
+{% if length == "short" %}
+Just checking in one more time about the {{ role_title }} role at {{ company_name }}.
+
+If now's not a good time, totally understand. Just let me know or point me to someone else who can help.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Wanted to check in again about the {{ role_title }} opportunity.
+
+{% if new_update %}
+Quick update on my end: {{ new_update }}
+{% endif %}
+
+I know things get busy. If there's someone else I should be talking to about this, I'd really appreciate a nudge in the right direction.
+
+{{ signoff() }}
+{% else %}
+Following up once more on the {{ role_title }} position{% if role_team %} with the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+On my end, {{ new_update }}
+{% endif %}
+
+I totally get that you might be swamped. If it helps, feel free to forward this to whoever handles {{ role_title }} roles, or just let me know who to contact.
+
+{{ signoff() }}
+{% endif %}
+
+{% elif tone == "bold" %}
+{% if length == "short" %}
+Still interested in {{ company_name }} and the {{ role_title }} role.
+
+If you're not the right person, just point me in the right direction.
+
+{{ signoff() }}
+{% elif length == "medium" %}
+Checking in again on the {{ role_title }} opportunity at {{ company_name }}.
+
+{% if new_update %}
+Update: {{ new_update }}
+{% endif %}
+
+I'm determined to find the right path to your team. If it's not through you, let me know who to contact.
+
+{{ signoff() }}
+{% else %}
+I'm persistent because I'm serious about {{ company_name }}. Still very interested in the {{ role_title }} role{% if role_team %} on the {{ role_team }} team{% endif %}.
+
+{% if new_update %}
+Since we last connected: {{ new_update }}
+{% endif %}
+
+If this isn't landing in the right inbox, I'd appreciate knowing who handles {{ role_title }} recruiting.
+
+{{ signoff() }}
+{% endif %}
+{% endif %}

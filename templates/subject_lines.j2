@@ -1,0 +1,125 @@
+{# Subject Line Templates #}
+{# Returns a list of 5+ subject line options for each campaign type #}
+
+{% macro cold_recruiter_subjects() %}
+{% if step == 0 %}
+- {{ profile_school }} {{ profile_major }} Student - {{ role_title }} Interest
+- Quick Question - {{ role_title }} at {{ company_name }}
+- {{ role_title }} Opportunity
+- {{ profile_major }} Student Interested in {{ company_name }}
+- {{ role_title }}?
+{% elif step == 1 %}
+- Following Up - {{ role_title }} at {{ company_name }}
+- Re: {{ role_title }} Opportunity
+- Checking In - {{ role_title }}
+- Quick Follow-up
+- {{ role_title }}?
+{% elif step == 2 %}
+- Second Follow-up - {{ role_title }}
+- Re: {{ role_title }} at {{ company_name }}
+- Circling Back
+- {{ role_title }} Interest
+- Quick Note
+{% else %}
+- Final Follow-up - {{ role_title }}
+- Last Note - {{ company_name }}
+- Closing the Loop
+- {{ role_title }}
+- Thanks
+{% endif %}
+{% endmacro %}
+
+{% macro cold_hiring_manager_subjects() %}
+{% if step == 0 %}
+- {{ profile_school }} {{ profile_major }} Student - {{ role_title }}
+- {{ role_title }} on Your Team
+- Quick Introduction - {{ role_title }}
+- {{ profile_major }} Student for {{ role_title }}
+- {{ role_title }}?
+{% elif step == 1 %}
+- Following Up - {{ role_title }}
+- Re: {{ role_title }} on Your Team
+- Checking In
+- Quick Follow-up
+- {{ role_title }}?
+{% elif step == 2 %}
+- Second Follow-up - {{ role_title }}
+- Re: {{ role_title }}
+- Still Interested
+- {{ company_name }} - {{ role_title }}
+- Circling Back
+{% else %}
+- Final Note - {{ role_title }}
+- Last Follow-up
+- Closing the Loop
+- {{ role_title }}
+- Thanks
+{% endif %}
+{% endmacro %}
+
+{% macro referral_ask_subjects() %}
+{% if step == 0 %}
+- {{ profile_school }} Student - {{ company_name }} Question
+- Quick Question About {{ company_name }}
+- {{ role_title }} at {{ company_name }}
+- Fellow {{ profile_school }} Alum (if applicable)
+- {{ company_name }}?
+{% elif step == 1 %}
+- Following Up - {{ company_name }}
+- Re: {{ company_name }} Question
+- Quick Follow-up
+- Checking In
+- {{ company_name }}?
+{% elif step == 2 %}
+- Second Follow-up - {{ company_name }}
+- Re: {{ role_title }} at {{ company_name }}
+- Still Hoping to Connect
+- {{ company_name }}
+- Circling Back
+{% else %}
+- Final Note
+- Last Follow-up - {{ company_name }}
+- Closing the Loop
+- {{ company_name }}
+- Thanks
+{% endif %}
+{% endmacro %}
+
+{% macro post_application_subjects() %}
+{% if step == 0 %}
+- Following Up - {{ role_title }} Application{% if job_id %} ({{ job_id }}){% endif %}
+- {{ role_title }} Application - {{ profile_name }}
+- Application Follow-up - {{ role_title }}
+- {{ profile_school }} Student - {{ role_title }}
+- {{ role_title }}?
+{% elif step == 1 %}
+- Re: {{ role_title }} Application{% if job_id %} ({{ job_id }}){% endif %}
+- Checking In - {{ role_title }}
+- Application Status - {{ role_title }}
+- Quick Follow-up
+- {{ role_title }}?
+{% elif step == 2 %}
+- Second Follow-up - {{ role_title }}{% if job_id %} ({{ job_id }}){% endif %}
+- Re: {{ role_title }} Application
+- Still Interested - {{ role_title }}
+- Application Update?
+- Circling Back
+{% else %}
+- Final Follow-up - {{ role_title }}
+- Last Note - {{ role_title }} Application
+- Closing the Loop
+- {{ role_title }}
+- Thanks
+{% endif %}
+{% endmacro %}
+
+{# Generate subjects based on campaign type #}
+{% if campaign_type == "cold_recruiter" %}
+{{ cold_recruiter_subjects() }}
+{% elif campaign_type == "cold_hiring_manager" %}
+{{ cold_hiring_manager_subjects() }}
+{% elif campaign_type == "referral_ask" %}
+{{ referral_ask_subjects() }}
+{% elif campaign_type == "post_application" %}
+{{ post_application_subjects() }}
+{% endif %}

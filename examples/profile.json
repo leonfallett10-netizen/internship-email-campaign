@@ -1,0 +1,42 @@
+{
+  "name": "Alex Chen",
+  "school": "University of Michigan",
+  "major": "Computer Science",
+  "grad_date": "May 2026",
+  "location": "Ann Arbor, MI",
+  "email": "alexchen@umich.edu",
+  "phone": "734-555-0123",
+  "key_skills": [
+    "Python",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "SQL",
+    "AWS",
+    "Machine Learning",
+    "Data Analysis"
+  ],
+  "portfolio_links": {
+    "linkedin": "https://linkedin.com/in/alexchen",
+    "github": "https://github.com/alexchen",
+    "website": "https://alexchen.dev"
+  },
+  "top_projects": [
+    {
+      "name": "Smart Campus Navigation",
+      "description": "built a real-time campus navigation app using React Native and Google Maps API that serves 2,000+ students",
+      "metric": "reduced average navigation time by 40%"
+    },
+    {
+      "name": "ML Course Recommender",
+      "description": "developed a machine learning model to recommend courses based on student interests and career goals",
+      "metric": "achieved 85% recommendation accuracy"
+    },
+    {
+      "name": "Open Source Contribution",
+      "description": "contributed performance optimizations to a popular React component library",
+      "metric": "merged 3 PRs improving render time by 25%"
+    }
+  ],
+  "short_value_prop": "I build user-focused applications and have a track record of shipping products that people actually use."
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Leon Fallett",
+  "school": "Florida Atlantic University",
+  "major": "Computer Science",
+  "grad_date": "May 2027",
+  "location": "Deerfield Beach, FL",
+  "email": "lfallett2021@fau.edu",
+  "phone": "954-588-5600",
+  "key_skills": [
+    "AWS",
+    "Google Cloud",
+    "Python",
+    "Data Pipelines",
+    "AI/ML",
+    "SQL",
+    "Automation",
+    "Pandas",
+    "NumPy",
+    "Flask"
+  ],
+  "portfolio_links": {
+    "linkedin": "https://linkedin.com/in/leonfallett",
+    "github": ""
+  },
+  "top_projects": [
+    {
+      "name": "Fallett Marketing AI",
+      "description": "built an AI agent network for automated lead engagement and conversion, integrating intelligent scrapers, messaging bots, and CRM operations",
+      "metric": "streamlined conversion workflows across Meta and Google Ads traffic"
+    },
+    {
+      "name": "AI Workflow Automator",
+      "description": "built an AI system that analyzes documents and generates workflow summaries using OpenAI and Google Cloud",
+      "metric": "reduced manual processing time by 60%"
+    },
+    {
+      "name": "HousePlus",
+      "description": "created a full-stack platform for scheduling, billing, and client management using Django, React, and AWS",
+      "metric": "implemented secure role-based access and automated notifications"
+    }
+  ],
+  "short_value_prop": "I'm AWS and GCP certified with hands-on experience building data pipelines and AI-powered automation systems."
+}
